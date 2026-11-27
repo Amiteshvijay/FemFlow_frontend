@@ -4,7 +4,6 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:share_plus/share_plus.dart';
 import '../../core/theme/FemLyra_colors.dart';
 import 'data/chat_service.dart';
-import 'femai_conversation_screen.dart';
 
 class FemAIChatScreen extends StatefulWidget {
   final String? initialMessage;
@@ -1068,37 +1067,12 @@ class _FemAIChatScreenState extends State<FemAIChatScreen> {
                   hintText: 'Ask anything...',
                   hintStyle: const TextStyle(color: FemLyraColors.textMuted),
                   border: InputBorder.none,
-                  suffixIcon: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        icon: Icon(
-                          _isListening ? Icons.mic : Icons.mic_none,
-                          color: _isListening ? FemLyraColors.primary : FemLyraColors.textMuted,
-                        ),
-                        onPressed: _listen,
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (context) => FemAIConversationScreen(
-                                dayContext: widget.dayContext,
-                              ),
-                            ),
-                          );
-                        },
-                        child: Container(
-                          margin: const EdgeInsets.only(right: 6),
-                          padding: const EdgeInsets.all(7),
-                          decoration: const BoxDecoration(
-                            color: FemLyraColors.primary,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(Icons.record_voice_over_rounded, color: Colors.white, size: 18),
-                        ),
-                      ),
-                    ],
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _isListening ? Icons.mic : Icons.mic_none,
+                      color: _isListening ? FemLyraColors.primary : FemLyraColors.textMuted,
+                    ),
+                    onPressed: _listen,
                   ),
                 ),
               ),
